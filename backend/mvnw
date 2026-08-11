@@ -1,0 +1,11 @@
+#!/bin/sh
+
+BASE_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+if command -v mvn >/dev/null 2>&1; then
+    exec mvn "$@"
+fi
+
+echo "Maven nao encontrado no PATH."
+echo "Instale o Maven ou execute o projeto pela IDE."
+exit 1
